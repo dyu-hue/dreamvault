@@ -31,6 +31,72 @@ textarea {
   resize: vertical;
 }
 
+.page-enter {
+  animation: page-enter 300ms ease-out both;
+}
+
+.glass-motion {
+  position: relative;
+  isolation: isolate;
+  transition:
+    transform 280ms ease,
+    box-shadow 280ms ease,
+    border-color 280ms ease,
+    background-color 280ms ease;
+}
+
+.glass-motion:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 28px 64px -24px rgba(0, 0, 0, 0.42),
+    0 14px 38px -22px rgba(157, 187, 255, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.button-motion {
+  transition:
+    transform 250ms ease,
+    box-shadow 250ms ease,
+    background-color 250ms ease,
+    border-color 250ms ease,
+    color 250ms ease;
+}
+
+.button-motion:hover:not(:disabled) {
+  transform: scale(1.02);
+  box-shadow:
+    0 18px 48px rgba(124, 109, 255, 0.38),
+    0 0 28px rgba(157, 187, 255, 0.14);
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-enter {
+    animation: none;
+  }
+
+  .glass-motion,
+  .button-motion {
+    transition: none;
+  }
+
+  .glass-motion:hover,
+  .button-motion:hover:not(:disabled) {
+    transform: none;
+  }
+}
+
 .dream-field {
   background: rgba(8, 11, 26, 0.86) !important;
   color: #f8faff !important;

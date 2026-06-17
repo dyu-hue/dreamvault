@@ -20,7 +20,7 @@ export default async function DreamsPage() {
   const recentDreams = (dreams ?? []).slice(0, 5);
 
   return (
-    <main className="mx-auto max-w-6xl px-4 pb-12 pt-6 sm:pt-8">
+    <main className="page-enter mx-auto max-w-6xl px-4 pb-12 pt-6 sm:pt-8">
       <section className="mb-6 rounded-[28px] border border-white/18 bg-white/10 p-6 shadow-[0_24px_80px_rgba(0,0,0,0.30),inset_0_1px_0_rgba(255,255,255,0.18)] backdrop-blur-3xl sm:p-8">
         <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
         <div>
@@ -62,7 +62,7 @@ export default async function DreamsPage() {
 
 function Stat({ icon, label, value, tone }: { icon: ReactNode; label: string; value: string; tone: string }) {
   return (
-    <div className="rounded-[24px] border border-white/16 bg-white/10 p-5 shadow-[0_18px_54px_rgba(0,0,0,0.24),inset_0_1px_0_rgba(255,255,255,0.15)] backdrop-blur-2xl">
+    <div className="glass-motion rounded-[24px] border border-white/16 bg-white/10 p-5 shadow-[0_18px_54px_rgba(0,0,0,0.24),inset_0_1px_0_rgba(255,255,255,0.15)] backdrop-blur-2xl">
       <div className="mb-4 grid size-10 place-items-center rounded-2xl border border-white/14 bg-white/10 text-white/72">{icon}</div>
       <p className="text-sm text-white/56">{label}</p>
       <p className={`mt-2 text-3xl font-semibold ${tone}`}>{value}</p>
@@ -78,7 +78,7 @@ function DreamList({ dreams }: { dreams: Dream[] }) {
   return (
     <div className="space-y-3">
       {dreams.map((dream) => (
-        <Link key={dream.id} href={`/dreams/${dream.id}`} className="block rounded-[24px] border border-white/14 bg-white/10 p-5 shadow-[0_18px_54px_rgba(0,0,0,0.22),inset_0_1px_0_rgba(255,255,255,0.14)] backdrop-blur-2xl transition hover:-translate-y-0.5 hover:border-[#9DBBFF]/45 hover:bg-white/14">
+        <Link key={dream.id} href={`/dreams/${dream.id}`} className="glass-motion block rounded-[24px] border border-white/14 bg-white/10 p-5 shadow-[0_18px_54px_rgba(0,0,0,0.22),inset_0_1px_0_rgba(255,255,255,0.14)] backdrop-blur-2xl hover:border-[#9DBBFF]/45 hover:bg-white/14">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
             <h3 className="font-semibold text-white">{dreamTitle(dream)}</h3>
             <time className="text-sm text-white/46">{new Date(dream.created_at).toLocaleString("zh-CN")}</time>

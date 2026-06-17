@@ -14,8 +14,8 @@ export default async function DreamDetailPage({ params }: { params: Promise<{ id
   if (!dream) notFound();
 
   return (
-    <main className="mx-auto max-w-3xl px-4 pb-12 pt-6 sm:pt-8">
-      <article className="rounded-[28px] border border-white/18 bg-white/10 p-6 shadow-[0_24px_80px_rgba(0,0,0,0.30),inset_0_1px_0_rgba(255,255,255,0.18)] backdrop-blur-3xl sm:p-8">
+    <main className="page-enter mx-auto max-w-3xl px-4 pb-12 pt-6 sm:pt-8">
+      <article className="glass-motion rounded-[28px] border border-white/18 bg-white/10 p-6 shadow-[0_24px_80px_rgba(0,0,0,0.30),inset_0_1px_0_rgba(255,255,255,0.18)] backdrop-blur-3xl sm:p-8">
         <div className="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
           <div>
             <p className="inline-flex items-center gap-2 rounded-full border border-white/14 bg-white/10 px-3 py-1 text-sm font-medium text-white/70">

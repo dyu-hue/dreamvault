@@ -12,8 +12,8 @@ export default async function TimelinePage() {
     .returns<Dream[]>();
 
   return (
-    <main className="mx-auto max-w-4xl px-4 pb-12 pt-6 sm:pt-8">
-      <section className="mb-6 rounded-[28px] border border-white/18 bg-white/10 p-6 shadow-[0_24px_80px_rgba(0,0,0,0.30),inset_0_1px_0_rgba(255,255,255,0.18)] backdrop-blur-3xl sm:p-8">
+    <main className="page-enter mx-auto max-w-4xl px-4 pb-12 pt-6 sm:pt-8">
+      <section className="glass-motion mb-6 rounded-[28px] border border-white/18 bg-white/10 p-6 shadow-[0_24px_80px_rgba(0,0,0,0.30),inset_0_1px_0_rgba(255,255,255,0.18)] backdrop-blur-3xl sm:p-8">
         <p className="inline-flex items-center gap-2 rounded-full border border-white/14 bg-white/10 px-3 py-1 text-sm font-medium text-white/70">
           <Clock3 size={15} />
           Dream Timeline
@@ -23,7 +23,7 @@ export default async function TimelinePage() {
       </section>
       <div className="space-y-3">
         {(dreams ?? []).map((dream) => (
-          <Link key={dream.id} href={`/dreams/${dream.id}`} className="block rounded-[24px] border border-white/14 bg-white/10 p-5 shadow-[0_18px_54px_rgba(0,0,0,0.22),inset_0_1px_0_rgba(255,255,255,0.14)] backdrop-blur-2xl transition hover:-translate-y-0.5 hover:border-[#9DBBFF]/45 hover:bg-white/14">
+          <Link key={dream.id} href={`/dreams/${dream.id}`} className="glass-motion block rounded-[24px] border border-white/14 bg-white/10 p-5 shadow-[0_18px_54px_rgba(0,0,0,0.22),inset_0_1px_0_rgba(255,255,255,0.14)] backdrop-blur-2xl hover:border-[#9DBBFF]/45 hover:bg-white/14">
             <time className="text-sm text-white/46">{new Date(dream.created_at).toLocaleString("zh-CN")}</time>
             <h2 className="mt-2 font-semibold text-white">{dreamTitle(dream)}</h2>
             <p className="mt-2 leading-7 text-white/64">{dreamPreview(dream.content)}</p>
