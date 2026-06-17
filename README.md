@@ -1,0 +1,43 @@
+# DreamVault MVP
+
+## 本地运行
+
+```bash
+npm install
+npm run dev
+```
+
+打开 `http://localhost:3000`。
+
+## .env.local
+
+```bash
+NEXT_PUBLIC_SUPABASE_URL=你的 Supabase Project URL
+NEXT_PUBLIC_SUPABASE_ANON_KEY=你的 Supabase anon public key
+```
+
+## Supabase SQL
+
+见 `supabase.sql`，在 Supabase SQL Editor 中执行。
+
+## 功能范围
+
+已完成：
+
+- Supabase Auth 邮箱登录/注册
+- Supabase Auth Google 登录入口
+- 创建梦境
+- 梦境列表，最新记录优先
+- 梦境详情
+- 编辑梦境
+- 删除梦境，带确认框
+- 首页统计：总梦境数、连续记录天数、最长连续记录天数
+- 时间轴页面
+
+未完成：
+
+- AI 解读
+- 语音转文字
+- 社区
+- 付费功能
+- 搜索、标签、导出等后续版本功能
