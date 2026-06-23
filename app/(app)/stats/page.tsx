@@ -1,9 +1,20 @@
 import type { ReactNode } from "react";
-import { Brain, Orbit, PenLine, Sparkles } from "lucide-react";
+import { Heart, Orbit, PenLine, Tags } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import type { Dream } from "@/lib/types";
 
-type InsightDream = Pick<Dream, "created_at" | "content">;
+type InsightDream = Pick<Dream, "created_at" | "content" | "emotions" | "keywords" | "analysis_status">;
+
+function topValues(records: InsightDream[], field: "emotions" | "keywords") {
+  const counts = new Map<string, number>();
+  records.forEach((record) => {
+    if (record.analysis_status !== "completed") return;
+    (record[field] ?? []).forEach((value) => counts.set(value, (counts.get(value) ?? 0) + 1));
+  });
+  return Array.from(counts.entries())
+    .sort(([a, aCount], [b, bCount]) => bCount - aCount || a.localeCompare(b, "zh-CN"))
+    .slice(0, 10);
+}
 
 function formatDate(value?: string) {
   if (!value) return "暂无记录";
@@ -14,7 +25,7 @@ export default async function StatsPage() {
   const supabase = await createClient();
   const { data: dreams = [] } = await supabase
     .from("dreams")
-    .select("created_at, content")
+    .select("created_at, content, emotions, keywords, analysis_status")
     .order("created_at", { ascending: true })
     .returns<InsightDream[]>();
 
@@ -23,6 +34,9 @@ export default async function StatsPage() {
   const totalWords = records.reduce((sum, dream) => sum + dream.content.trim().length, 0);
   const averageWords = totalRecords > 0 ? Math.round(totalWords / totalRecords) : 0;
   const latestRecordAt = records[records.length - 1]?.created_at;
+  const topEmotions = topValues(records, "emotions");
+  const topKeywords = topValues(records, "keywords");
+  const analyzedRecords = records.filter((record) => record.analysis_status === "completed").length;
 
   return (
     <main className="page-enter mx-auto max-w-6xl px-4 pb-12 pt-6 sm:pt-8">
@@ -32,7 +46,7 @@ export default async function StatsPage() {
           洞察中心
         </p>
         <h1 className="mt-4 text-4xl font-semibold tracking-normal text-white sm:text-5xl">梦境洞察</h1>
-        <p className="mt-3 max-w-2xl text-base leading-7 text-white/64">发现你的记录习惯，并为未来智能梦境分析预留空间。</p>
+        <p className="mt-3 max-w-2xl text-base leading-7 text-white/64">从真实梦境分析中，回看你的记录节奏、常见情绪与反复出现的关键词。</p>
       </section>
 
       <section className="grid gap-4">
@@ -45,34 +59,32 @@ export default async function StatsPage() {
           </div>
         </GlassCard>
 
-        <GlassCard
-          icon={<Sparkles size={20} />}
-          eyebrow="主题空间"
-          title="梦境主题"
-          aside={<span className="rounded-full border border-[#9DBBFF]/24 bg-[#9DBBFF]/12 px-3 py-1 text-xs font-medium text-[#CFE0FF]">智能预留</span>}
-        >
-          <p className="mb-4 max-w-3xl text-sm leading-6 text-white/62">当梦境积累到一定数量后，DreamVault 将自动总结你最常出现的梦境主题。</p>
-          <div className="flex flex-wrap gap-2">
-            {["旅行", "校园", "家人", "海洋", "工作", "重复场景"].map((theme) => (
-              <span key={theme} className="rounded-full border border-white/14 bg-white/10 px-3 py-1 text-sm text-white/68">
-                {theme}
-              </span>
-            ))}
-          </div>
+        <GlassCard icon={<Heart size={20} />} eyebrow="情绪图谱" title="高频情绪" aside={<AnalysisCount count={analyzedRecords} />}>
+          <FrequencyList values={topEmotions} empty="完成 AI 分析后，这里会显示你的高频情绪。" />
         </GlassCard>
 
-        <GlassCard icon={<Brain size={20} />} eyebrow="未来能力" title="智能研究实验室">
-          <p className="mb-4 max-w-3xl text-sm leading-6 text-white/62">DreamVault 正在为未来智能梦境分析能力预留空间。</p>
-          <div className="grid gap-3 sm:grid-cols-2">
-            {["梦境主题提取", "情绪趋势分析", "高频人物识别", "场景关联网络", "长期梦境模式发现"].map((item) => (
-              <div key={item} className="rounded-2xl border border-white/12 bg-[#080B1A]/36 px-4 py-3 text-sm text-white/70">
-                {item}
-              </div>
-            ))}
-          </div>
+        <GlassCard icon={<Tags size={20} />} eyebrow="梦境线索" title="高频关键词" aside={<AnalysisCount count={analyzedRecords} />}>
+          <FrequencyList values={topKeywords} empty="完成 AI 分析后，这里会显示你的高频关键词。" />
         </GlassCard>
       </section>
     </main>
+  );
+}
+
+function AnalysisCount({ count }: { count: number }) {
+  return <span className="rounded-full border border-[#9DBBFF]/24 bg-[#9DBBFF]/12 px-3 py-1 text-xs font-medium text-[#CFE0FF]">基于 {count} 篇分析</span>;
+}
+
+function FrequencyList({ values, empty }: { values: Array<[string, number]>; empty: string }) {
+  if (values.length === 0) return <p className="text-sm leading-6 text-white/52">{empty}</p>;
+  return (
+    <div className="flex flex-wrap gap-2">
+      {values.map(([value, count]) => (
+        <span key={value} className="rounded-full border border-white/14 bg-white/10 px-3 py-1.5 text-sm text-white/72">
+          {value} <span className="ml-1 text-[#9DBBFF]">×{count}</span>
+        </span>
+      ))}
+    </div>
   );
 }
 

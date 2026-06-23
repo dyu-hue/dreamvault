@@ -3,8 +3,23 @@ export type Dream = {
   user_id: string;
   title: string | null;
   content: string;
+  summary: string | null;
+  emotions: string[] | null;
+  keywords: string[] | null;
+  insight: string | null;
+  suggestion: string | null;
+  analysis_status: "pending" | "completed" | "failed";
+  analyzed_at: string | null;
   created_at: string;
   updated_at: string;
+};
+
+export type DreamAnalysis = {
+  summary: string;
+  emotions: string[];
+  keywords: string[];
+  insight: string;
+  suggestion: string;
 };
 
 export type DreamInput = {

@@ -37,18 +37,48 @@ export function DreamForm({ dream }: { dream?: Dream }) {
       return;
     }
 
+    const clearedAnalysis = {
+      summary: null,
+      emotions: [],
+      keywords: [],
+      insight: null,
+      suggestion: null,
+      analysis_status: "pending" as const,
+      analyzed_at: null
+    };
     const result = dream
-      ? await supabase.from("dreams").update(payload).eq("id", dream.id)
-      : await supabase.from("dreams").insert({ ...payload, user_id: userData.user.id });
-
-    setSaving(false);
+      ? await supabase
+          .from("dreams")
+          .update({ ...payload, ...clearedAnalysis })
+          .eq("id", dream.id)
+          .select("id")
+          .single<{ id: string }>()
+      : await supabase
+          .from("dreams")
+          .insert({ ...payload, ...clearedAnalysis, user_id: userData.user.id })
+          .select("id")
+          .single<{ id: string }>();
 
     if (result.error) {
+      setSaving(false);
       setError(result.error.message);
       return;
     }
 
-    router.push("/dreams");
+    const dreamId = result.data.id;
+    try {
+      const response = await fetch("/api/analyze-dream", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ dreamId })
+      });
+      if (!response.ok) throw new Error("Analysis failed");
+    } catch {
+      await supabase.from("dreams").update({ analysis_status: "failed" }).eq("id", dreamId);
+    }
+
+    setSaving(false);
+    router.push(`/dreams/${dreamId}`);
     router.refresh();
   }
 
@@ -78,7 +108,7 @@ export function DreamForm({ dream }: { dream?: Dream }) {
       {error ? <p className="rounded-2xl border border-[#F4B8D2]/20 bg-[#F4B8D2]/12 px-4 py-3 text-sm text-[#FFD8E8]">{error}</p> : null}
       <Button className="h-11 rounded-2xl bg-[#7C6DFF] px-5 text-white shadow-[0_16px_42px_rgba(124,109,255,0.34)] hover:bg-[#8B7DFF]" disabled={saving}>
         <Save size={16} />
-        {saving ? "保存中..." : "保存梦境"}
+        {saving ? "保存并分析中..." : "保存梦境"}
       </Button>
     </form>
   );

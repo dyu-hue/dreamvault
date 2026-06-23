@@ -11,9 +11,35 @@ create table if not exists public.dreams (
   user_id uuid not null references auth.users(id) on delete cascade,
   title text,
   content text not null check (char_length(content) <= 5000),
+  summary text,
+  emotions text[] not null default '{}',
+  keywords text[] not null default '{}',
+  insight text,
+  suggestion text,
+  analysis_status text not null default 'pending'
+    check (analysis_status in ('pending', 'completed', 'failed')),
+  analyzed_at timestamptz,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
+
+-- Safe to run when the dreams table already exists.
+alter table public.dreams add column if not exists summary text;
+alter table public.dreams add column if not exists emotions text[] not null default '{}';
+alter table public.dreams add column if not exists keywords text[] not null default '{}';
+alter table public.dreams add column if not exists insight text;
+alter table public.dreams add column if not exists suggestion text;
+alter table public.dreams add column if not exists analysis_status text not null default 'pending';
+alter table public.dreams add column if not exists analyzed_at timestamptz;
+alter table public.dreams drop constraint if exists dreams_analysis_status_check;
+alter table public.dreams add constraint dreams_analysis_status_check
+  check (analysis_status in ('pending', 'completed', 'failed'));
+alter table public.dreams drop constraint if exists dreams_summary_length_check;
+alter table public.dreams add constraint dreams_summary_length_check
+  check (summary is null or char_length(summary) <= 50);
+alter table public.dreams drop constraint if exists dreams_insight_length_check;
+alter table public.dreams add constraint dreams_insight_length_check
+  check (insight is null or char_length(insight) <= 100);
 
 create index if not exists dreams_user_created_at_idx
   on public.dreams(user_id, created_at desc);

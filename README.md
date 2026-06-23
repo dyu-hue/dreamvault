@@ -14,6 +14,7 @@ npm run dev
 ```bash
 NEXT_PUBLIC_SUPABASE_URL=你的 Supabase Project URL
 NEXT_PUBLIC_SUPABASE_ANON_KEY=你的 Supabase anon public key
+DEEPSEEK_API_KEY=你的 DeepSeek API Key
 ```
 
 ## Supabase SQL
@@ -33,10 +34,12 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY=你的 Supabase anon public key
 - 删除梦境，带确认框
 - 首页统计：总梦境数、连续记录天数、最长连续记录天数
 - 时间轴页面
+- 保存后自动调用 DeepSeek 生成结构化梦境分析
+- 梦境详情展示摘要、情绪、关键词、洞察和建议
+- 洞察页统计真实高频情绪和关键词
 
 未完成：
 
-- AI 解读
 - 语音转文字
 - 社区
 - 付费功能
